@@ -13,7 +13,7 @@ export function crea3d(base, gz) { // gz: función que trae el archivo comprimid
   return async function burbuja([color, ...acc], { alto = 1.3, ligera = true, tono = true } = {}) {
     const l = ligera ? '_l' : '', [g, t, ...as] = await Promise.all([glb('bubble' + l), tex(color, l), ...acc.map(a => glb('accesorios/' + a + l))]);
     const o = clone(g.scene), k = alto / 1.45; o.scale.setScalar(k); const w = new THREE.Group(); w.add(o);
-    o.traverse(m => { if (!m.isMesh) return; m.castShadow = true; m.frustumCulled = false; m.material = m.material.clone(); m.material.toneMapped = tono; if (m.material.name.startsWith('Piel')) m.material.map = t; if (m.material.name === 'Parpado') m.material.color.set(PIEL[color]); });
+    const fuera = []; o.traverse(m => { if (!m.isMesh) return; if (/^(Parpado|Pestana)/.test(m.material.name)) { fuera.push(m); return; } m.castShadow = true; m.frustumCulled = false; m.material = m.material.clone(); m.material.toneMapped = tono; if (m.material.name.startsWith('Piel')) m.material.map = t; }); fuera.forEach(m => m.removeFromParent()); // ojos siempre abiertos: sin párpados
     const an = o.getObjectByName('Accesorio'), al = g.scene.getObjectByName('Accesorio');
     let i = 0; const n2 = acc; for (const a of as) { const q = a.scene.clone(true); q.traverse(m => { if (m.isMesh) { m.castShadow = true; if (!tono) { m.material = m.material.clone(); m.material.toneMapped = false; } } }); if (n2[i].startsWith('gorra')) q.rotation.x = -.24; an.add(q); i++; }
     const mx = new THREE.AnimationMixer(o), A = {}; for (const c of g.animations) A[c.name] = mx.clipAction(c);
