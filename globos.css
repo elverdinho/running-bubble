@@ -20,3 +20,6 @@
 .gl .vol,.gl .fl{box-shadow:0 6px 0 #2b235026}.gl .fl:active,.gl .vol:active{transform:translateY(4px);box-shadow:0 1px 0 #2b235026}.gl nav{box-shadow:0 6px 0 #2b235026}.gl .se i{background:#fff;color:#b9c4d6}.gl .se .si{background:#ffc21a;color:#fff}.gl .ir{box-shadow:0 5px 0 #c21f38}
 @media(orientation:portrait){.gl header{top:max(16px,calc(env(safe-area-inset-top) + 10px))!important;left:84px!important;right:14px;transform:none;width:auto;max-width:none;padding:12px 14px 13px;border-radius:26px}.gl h2{font-size:min(7.2vw,44px)}.gl .es{font-size:min(4.4vw,24px)}.gl .uk{font-size:min(3.9vw,20px)}}
 @media(max-height:480px) and (orientation:landscape){.gl header{top:8px!important;padding:6px 20px 8px;border-radius:20px;box-shadow:0 5px 0 #2b235026}.gl h2{font-size:22px}}
+.gl .se .nye{font:900 19px/38px Unbounded;font-style:normal;text-align:center;color:#b9c4d6;display:block}.gl .se .nye.si{background:#e8213f;color:#fff;box-shadow:0 0 0 4px #ffc21a inset}
+@media(orientation:portrait){.gl .se{transform:translateX(-46px);gap:6px}}
+@media(min-height:481px) and (orientation:landscape){.gl .se{left:calc(50% + 122px);gap:5px}.gl .se i{width:35px;height:35px}.gl .se .nye{line-height:35px;font-size:17px}}
