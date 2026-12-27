@@ -15,3 +15,8 @@
 @media(orientation:portrait){.gl h2{display:block;line-height:1.08}.gl h2 b{display:inline-grid;vertical-align:.12em;margin-right:.3em}.gl h2 span{display:inline}}
 .gl h2 b:has(+*){letter-spacing:-.05em}.gl h2 b.dd{font-size:.46em;width:1.78em;height:1.78em}
 .gl p,.gl h2{text-wrap:balance}@media(orientation:portrait){.gl header{top:max(78px,calc(env(safe-area-inset-top) + 74px))}}
+/* el nombre va en una tarjeta blanca como la del menú */
+.gl header{inset:max(2.2vh,calc(env(safe-area-inset-top) + 8px)) auto auto 50%!important;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 190px);background:#fff;border-radius:30px;padding:14px 30px 16px;box-shadow:0 10px 0 #2b235026;color:#2b2350}.gl h2{font-size:clamp(28px,3.2vw,46px)}.gl p{margin-top:.3em}.gl .uk{color:#4a4175}
+.gl .vol,.gl .fl{box-shadow:0 6px 0 #2b235026}.gl .fl:active,.gl .vol:active{transform:translateY(4px);box-shadow:0 1px 0 #2b235026}.gl nav{box-shadow:0 6px 0 #2b235026}.gl .se i{background:#fff;color:#b9c4d6}.gl .se .si{background:#ffc21a;color:#fff}.gl .ir{box-shadow:0 5px 0 #c21f38}
+@media(orientation:portrait){.gl header{top:max(16px,calc(env(safe-area-inset-top) + 10px))!important;left:84px!important;right:14px;transform:none;width:auto;max-width:none;padding:12px 14px 13px;border-radius:26px}.gl h2{font-size:min(7.2vw,44px)}.gl .es{font-size:min(4.4vw,24px)}.gl .uk{font-size:min(3.9vw,20px)}}
+@media(max-height:480px) and (orientation:landscape){.gl header{top:8px!important;padding:6px 20px 8px;border-radius:20px;box-shadow:0 5px 0 #2b235026}.gl h2{font-size:22px}}

@@ -4,7 +4,7 @@
   const e = document.getElementById('car'), fijo = /[?&]fijo/.test(location.search), quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, raiz = document.documentElement;
   const COL = { pueblo: '#d8283c', sol: '#0f7fb0', granada: '#a83f22', mancha: '#b86a00', feria: '#b81f60', fallas: '#c24a12', madrid: '#333d9c', costa: '#1267ae', barcelona: '#087680', pirineos: '#33609f', norte: '#1f7534', canarias: '#b83c0e' };
   // m: dibujo · in: [p donde espera, ms] · out: ms · min: ms que se ve como poco
-  const T = { abre: { m: 13, in: [0, 0], out: 1500, min: 0 }, mapa: { m: 3, in: [.10, 420], out: 1000, min: 0 }, nivel: { m: 6, in: [.22, 850], out: 1150, min: 2100 }, otra: { m: 10, in: [0, 0], out: 850, min: 0 }, sigue: { m: 13, in: [.5, 850], out: 850, min: 2100 }, vuelve: { m: 16, in: [0, 0], out: 1250, min: 0 } };
+  const T = { mapa: { m: 3, in: [.10, 420], out: 1000, min: 0 }, nivel: { m: 6, in: [.22, 850], out: 1150, min: 2100 }, otra: { m: 10, in: [0, 0], out: 850, min: 0 }, sigue: { m: 13, in: [.5, 850], out: 850, min: 2100 }, vuelve: { m: 16, in: [0, 0], out: 1250, min: 0 } };
   const VS = '#version 300 es\nin vec2 P;out vec2 v;void main(){v=vec2(P.x*.5+.5,.5-P.y*.5);gl_Position=vec4(P,0,1);}';
   const FS = `#version 300 es
 precision highp float;uniform sampler2D A,B,T;uniform float p,t,a,w0,os;uniform int M;uniform vec3 k;uniform vec2 c0;in vec2 v;out vec4 o;
@@ -18,13 +18,13 @@ float rb(vec2 q,vec2 b,float z){vec2 d=abs(q)-b+z;return length(max(d,0.))+min(m
 float le(vec2 C){vec2 m=abs(C)+vec2(a,1.)*.5;return length(m);}
 void main(){vec2 u=v,q=(u-.5)*vec2(a,1.);vec3 c;float mx=max(a,1.);
 if(M==3){vec2 C=(c0-.5)*vec2(a,1.);float e=p*p*(1.9-.9*p);float F=e*(le(C)+.42)-.14;vec2 D=q-C;float d=length(D)+.05*(fb(q*2.2+t*.3)-.5);float w=.30,x=(d-F)/w;float s=exp(-x*x*5.);vec2 di=normalize(D+1e-5)/vec2(a,1.)*s*.13*sin(x*3.1);vec3 A1,B1;for(int i=0;i<3;i++){float f=1.+float(i)*.16;A1[i]=tx(A,u-di*f)[i];B1[i]=tx(B,u-di*f)[i];}c=mix(B1,A1,smoothstep(-.10,.10,x));c+=s*.10*smoothstep(.0,.5,x+.5)*smoothstep(0.,.08,p);}
-else if(M==6){float i=io(r(0.,.20,p)),e=io(r(.72,1.,p));float wv=.5+.5*sin(u.x*5.2-t*2.6);float s=mix(1.,1.+1.9*wv,i*(1.-e));s=mix(s,7.5,e);vec2 w=vec2(.5+(u.x-.5)*mix(1.,.72,e),.5+(u.y-.5)/s);float k0=texture(T,w).r*step(abs(w.y-.5),.5);float g=max(fwidth(k0),.03);k0=smoothstep(.5-g,.5+g,k0);vec3 bg=mix(tx(A,u),k*(1.08-.35*u.y),i);vec3 im=tx(B,.5+(u-.5)*mix(.80,1.,e));vec3 lt=mix(vec3(1.,.985,.95),im,smoothstep(.70,.80,p));c=mix(bg,lt,k0*smoothstep(.02,.12,p));c=mix(c,im,smoothstep(.35,.95,e));}
+else if(M==6){float i=io(r(0.,.20,p)),e=io(r(.72,1.,p));float wv=.5+.5*sin(u.x*5.2-t*2.6);float s=mix(1.,1.+1.9*wv,i*(1.-e));s=mix(s,7.5,e);vec2 w=vec2(.5+(u.x-.5)*mix(1.,.72,e),.5+(u.y-.5)/s);float k0=texture(T,w).r*step(abs(w.y-.5),.5);float g=max(fwidth(k0),.03);k0=smoothstep(.5-g,.5+g,k0);vec3 bg=mix(bl(A,.5+(u-.5)*(1.-.10*i),.07*i),k*(1.10-.35*u.y),i*.80);vec3 im=tx(B,.5+(u-.5)*mix(.80,1.,e));vec3 lt=mix(vec3(1.,.985,.95),im,smoothstep(.70,.80,p));c=mix(bg,lt,k0*smoothstep(.02,.12,p));c=mix(c,im,smoothstep(.35,.95,e));}
 else if(M==10){vec2 C=(c0-.5)*vec2(a,1.);float e=1.-pow(1.-p,2.1);float F=e*(le(C)+.30)-.10;vec2 D=q-C;float d=length(D),x=(d-F)/.16,s=exp(-x*x*3.);vec2 di=normalize(D+1e-5)/vec2(a,1.)*s*.075*(1.-p);vec3 A1,B1;for(int i=0;i<3;i++){float f=1.+float(i)*.14;A1[i]=tx(A,u-di*f)[i];B1[i]=tx(B,u-di*f)[i];}float g=dot(A1,vec3(.3,.6,.1));A1=mix(A1,vec3(g)*vec3(.80,.86,1.),ou(p*4.)*.75);c=mix(B1,A1,smoothstep(-.18,.05,x));c+=s*.16*(1.-p)*step(.001,p);}
 else if(M==13){float e=io(p);float X=u.x+e*3.4;float ve=clamp(4.*pow(c01(p<.5?p:1.-p),2.),0.,1.);float ro=n(vec2(u.y*60.,2.))*.5+n(vec2(u.y*22.,5.))*.5;float s=smoothstep(.75,3.65,X+(ro-.5)*.5);vec3 st=mix(textureLod(A,vec2(.97-.12*ro,u.y),1.).rgb,textureLod(B,vec2(.03+.12*ro,u.y),1.).rgb,s);float X2=X+w0;st*=.86+.30*n(vec2(X2*3.*(.7+ro),u.y*80.));st=mix(st,st*st*(1.6-.4*st),.35);st*=1.-os*smoothstep(.0,.42,p<.5?p:1.-p);vec3 x=mb(A,vec2(min(X,1.),u.y),vec2(ve*.35,0.)),y=mb(B,vec2(max(X-3.4,0.),u.y),vec2(ve*.35,0.));c=mix(x,st,smoothstep(.72,1.02,X));c=mix(c,y,smoothstep(3.38,3.68,X));}
 else if(M==16){float i=io(r(0.,.55,p)),e=io(r(.48,1.,p));vec2 b=mix(vec2(a*.5+.02,.52),vec2(a*.5,.5)*.66,i);vec2 C=vec2(0.,e*e*1.12);float ro=-.10*e;vec2 w=q-C;w=mat2(cos(ro),-sin(ro),sin(ro),cos(ro))*w;float d=rb(w,b,.045*i);vec3 bg=bl(B,.5+(u-.5)*mix(.80,1.,ou(r(.15,1.,p))),.05*(1.-ou(r(.3,1.,p))))*mix(.62,1.,e);bg*=1.-.5*exp(-max(rb(w-vec2(0.,.03),b,.05),0.)*11.)*(1.-e);c=mix(tx(A,.5+w/mix(1.,.66,i)/vec2(a,1.)),bg,smoothstep(-.001,.0015,d));}
 else c=mix(tx(A,u),tx(B,u),smoothstep(0.,1.,p));
 o=vec4(c+(h(v*991.+t)-.5)/200.,1.);}`;
-  let gl, U = {}, Ta, Tb, Tt, cv, tc, tg, tipo = 'abre', dat = null, turno = 0, t0 = performance.now(), v = 0, vis = 0, p = 0, w0 = 0, raf = 0, ant = 0, plan = null, punto = [.5, .5], dedo = [.5, .7], texto = null, lista = false;
+  let gl, U = {}, Ta, Tb, Tt, cv, tc, tg, tipo = 'mapa', dat = null, turno = 0, t0 = performance.now(), v = 0, vis = 0, p = 0, w0 = 0, raf = 0, ant = 0, plan = null, punto = [.5, .5], dedo = [.5, .7], texto = null, lista = false;
   addEventListener('pointerdown', x => { dedo = [x.clientX / innerWidth, x.clientY / innerHeight]; }, true);
   const espera = ms => new Promise(r => setTimeout(r, fijo ? 0 : Math.max(0, ms))), ou = x => 1 - (1 - Math.max(0, Math.min(1, x))) ** 4;
   function motor() {
@@ -50,7 +50,7 @@ o=vec4(c+(h(v*991.+t)-.5)/200.,1.);}`;
   }
   function bucle(t) {
     raf = requestAnimationFrame(bucle); const dt = Math.min(.05, (t - ant) / 1000); ant = t; vis += (v - vis) * (1 - Math.exp(-dt * 7)); if (v > .995 && vis > .985) vis = 1; const n = e.querySelector('.num'), l = e.querySelector('.li i'); if (n) n.textContent = Math.round(vis * 100); if (l) l.style.transform = `scaleX(${vis})`;
-    if (tipo === 'abre' && !plan) return; if (!gl) return;
+    if (!gl) return;
     if (plan) { const u = Math.min(1, (t - plan.t) / plan.ms); p = plan.a + (plan.b - plan.a) * u; if (u >= 1) { const f = plan.fin; plan = null; f(); } } else { if (T[tipo].m === 6) p += (Math.min(.68, .22 + .46 * vis) - p) * Math.min(1, dt * 3); }
     if (T[tipo].m === 13) w0 += dt * 6 * (1 - Math.abs(p - .5) * 2); dibuja(t);
   }
@@ -58,28 +58,24 @@ o=vec4(c+(h(v*991.+t)-.5)/200.,1.);}`;
   const para = () => { cancelAnimationFrame(raf); raf = 0; plan = null; };
   const riga = x => [...x].map((c, i) => `<i style="animation-delay:${i * 22}ms">${c === ' ' ? '&nbsp;' : c}</i>`).join('');
   const HTML = { nivel: d => `<div class="pie"><span><b>${d.tema[0]}</b><small lang="uk">${d.tema[1]}</small></span><em><span class="num">0</span> %</em></div>`, sigue: d => `<div class="sig"><small>Siguiente parada</small><strong>${riga(d.nombre)}</strong><div class="li"><i></i></div></div>` };
-  const video = e.querySelector('video'), APE = [...e.childNodes];
-  // el vídeo recortado igual que en pantalla
-  function fotoVideo() { const c = document.createElement('canvas'), W = c.width = Math.min(1280, innerWidth), H = c.height = Math.round(W * innerHeight / innerWidth), g = c.getContext('2d'), s = video && video.readyState >= 2 ? video : e.querySelector('.po'), a = s && (s.videoWidth || s.naturalWidth) || 16, b = s && (s.videoHeight || s.naturalHeight) || 9, k = Math.max(W / a, H / b); g.fillStyle = '#8fc0f5'; g.fillRect(0, 0, W, H); try { g.drawImage(s, (W - a * k) / 2, (H - b * k) / 2, a * k, b * k); } catch { } return c; }
   window.CARGA = {
-    TIPOS: { abre: 'Apertura', mapa: 'Menú → niveles', nivel: 'Nivel elegido', otra: 'Otra vez', sigue: 'Siguiente nivel', vuelve: 'Volver al menú' }, tapa: true, fuente: null,
+    TIPOS: { mapa: 'Menú → niveles', nivel: 'Nivel elegido', otra: 'Otra vez', sigue: 'Siguiente nivel', vuelve: 'Volver al menú' }, tapa: true, fuente: null,
     async entra(t, d, q) {
-      const m = ++turno; t0 = performance.now(); para(); tipo = t; dat = d; v = vis = 0; w0 = 0; p = 0; lista = false; if (t === 'abre') { e.replaceChildren(...APE); e.className = 'abre'; raiz.classList.add('tapa'); CARGA.tapa = true; if (video) video.play().catch(() => { }); return; } punto = q ? [q.x / 100, q.y / 100] : dedo;
+      const m = ++turno; t0 = performance.now(); para(); tipo = t; dat = d; v = vis = 0; w0 = 0; p = 0; lista = false; punto = q ? [q.x / 100, q.y / 100] : dedo;
       if (motor()) { sube(0, Ta, CARGA.fuente()); sube(1, Tb, CARGA.fuente.ultimo || new ImageData(1, 1)); if (T[t].m === 6) letras(0); if (T[t].m === 13) sube(1, Tb, colores(d)); e.replaceChildren(cv); dibuja(t0); } else e.replaceChildren();
       CARGA.tapa = true; e.className = 'fx ' + t; raiz.classList.add('tapa'); if (HTML[t]) { const x = document.createElement('div'); x.className = 'enc'; x.innerHTML = HTML[t](d); e.append(x); }
       const [h, ms] = T[t].in; if (ms) { const r = va(0, h, ms); if (T[t].m !== 3) await r; } else if (!fijo && gl) { ant = t0; } await new Promise(r => fijo ? r() : requestAnimationFrame(r));
     },
-    barra(x) { v = Math.max(v, Math.min(1, x)); if (tipo === 'abre' && !raf && !fijo) { ant = performance.now(); raf = requestAnimationFrame(bucle); } },
+    barra(x) { v = Math.max(v, Math.min(1, x)); },
     minimo: () => espera(T[tipo].min - (performance.now() - t0)),
     // la pantalla nueva ya está lista debajo: se fotografía y se descubre
     async sale() {
-      if (e.classList.contains('ya')) { CARGA.tapa = false; return; } const m = turno; v = 1; if (tipo === 'abre') { await espera(260); if (motor()) sube(0, Ta, fotoVideo()); }
-      if (gl) { sube(1, Tb, CARGA.fuente()); if (tipo === 'abre') { dibuja(performance.now()); e.prepend(cv); e.classList.add('sal'); } } e.classList.add('out');
-      plan = null; await va(p, 1, T[tipo].out); if (m !== turno) return; para(); CARGA.tapa = false; e.className = 'ya fin'; raiz.classList.remove('tapa'); if (video) video.pause(); e.replaceChildren();
+      if (e.classList.contains('ya')) { CARGA.tapa = false; return; } const m = turno; v = 1;
+      if (gl) { sube(1, Tb, CARGA.fuente()); } e.classList.add('out');
+      plan = null; await va(p, 1, T[tipo].out); if (m !== turno) return; para(); CARGA.tapa = false; e.className = 'ya fin'; raiz.classList.remove('tapa'); e.replaceChildren();
     },
-    error() { e.classList.add('err'); }, prepara() { }, __pon(t, d, x, l) { tipo = t; dat = d; motor(); if (T[t].m === 6 && !texto) letras(0); p = x; dibuja(l || 0); return cv; }
+    lista() { CARGA.tapa = false; e.className = 'ya fin'; }, error() { e.classList.add('err'); }, prepara() { }, __pon(t, d, x, l) { tipo = t; dat = d; motor(); if (T[t].m === 6 && !texto) letras(0); p = x; dibuja(l || 0); return cv; }
   };
   // mientras carga el nivel siguiente, su cielo y su suelo ya dan color a la estela
   function colores(d) { const c = document.createElement('canvas'); c.width = 8; c.height = 64; const g = c.getContext('2d'), l = g.createLinearGradient(0, 0, 0, 64), k = COL[d && d.id] || '#1c5fd0'; l.addColorStop(0, '#5fb4f5'); l.addColorStop(.45, '#ffe9c8'); l.addColorStop(.55, k); l.addColorStop(1, '#6b6788'); g.fillStyle = l; g.fillRect(0, 0, 8, 64); return c; }
-  if (video) { const s = innerWidth / innerHeight < .8 ? 'tel' : 'pc'; video.src = `carga/tren_${s}.mp4`; video.play().catch(() => { }); }
 })();
