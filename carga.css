@@ -1,6 +1,6 @@
 /* transiciones: un lienzo a pantalla completa y, encima, las letras */
 #car{position:fixed;inset:0;z-index:30;overflow:hidden;color:#fff;font-family:Unbounded,system-ui,sans-serif;contain:strict;background:#a9cdf2}
-#car.fx{background:none}#car.ya{pointer-events:none}#car.fin{display:none}#car *{box-sizing:border-box}
+#car.fx{background:none}#car.ya,#car.out{pointer-events:none}#car.fin{display:none}#car *{box-sizing:border-box}
 #car>canvas,#car video,#car .po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* los paneles se apartan antes de la transición y vuelven después */
 .scr,#hud,#pau,#pw,.el>*:not(canvas){transition:opacity .28s,transform .5s cubic-bezier(.2,.9,.25,1)}
